@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  coins        Int             @default(500)
+  xp           Int             @default(0)
+  popularity   Int             @default(10)
+  dailyClaimAt DateTime?
+  missionClaimAt DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  sessions     Session[]
+  plots        FarmPlot[]
+  pens         AnimalPen[]
+  inventory    InventoryItem[]
+  logs         FarmActionLog[]
+  neighbors    NeighborFarm[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model FarmPlot {
+  id             String   @id @default(cuid())
+  userId         String
+  plotNumber     Int
+  crop           String?
+  plantedAt      DateTime?
+  wateredAt      DateTime?
+  pestClearedAt  DateTime?
+  hoeClearedAt   DateTime?
+  soilReady      Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, plotNumber])
+  @@index([userId])
+}
+
+model AnimalPen {
+  id              String   @id @default(cuid())
+  userId          String
+  animal          String
+  count           Int      @default(0)
+  lastProducedAt  DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, animal])
+}
+
+model InventoryItem {
+  id        String   @id @default(cuid())
+  userId    String
+  itemKey   String
+  quantity  Int      @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemKey])
+}
+
+model FarmActionLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  details   Json
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model NeighborFarm {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  level        Int      @default(1)
+  lastHelpAt   DateTime?
+  lastStealAt  DateTime?
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

@@ -1,0 +1,608 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(18, 28, 10, 0.56);
+  backdrop-filter: blur(5px);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: min(86dvh, 720px);
+  overflow-y: auto;
+  padding: 22px 20px 20px;
+  border-radius: 26px;
+  background: #fff9eb;
+  border: 3px solid #c9914b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+  color: #362415;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #d9bf94;
+  background: #fff4da;
+  color: #4c3318;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-right: 36px;
+
+  h2 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    color: #2c4e12;
+  }
+}
+
+.headerIcon {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ninaBig {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.kicker {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #9e6b2b;
+}
+
+.sub {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #634b30;
+  line-height: 1.4;
+}
+
+.balanceBar,
+.totalBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: #f5ebd1;
+  border: 1.5px solid #dec692;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+
+  strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #8a5600;
+  }
+}
+
+.miniCoin {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+
+  button {
+    flex: 1;
+    height: 35px;
+    padding: 0 8px;
+    border-radius: 12px;
+    border: 1.5px solid #dac092;
+    background: #fff4db;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #5a4024;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}
+
+.expandCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #efffd4, #dcf7b0);
+  border: 1.5px solid #88d43c;
+  margin-bottom: 12px;
+
+  b {
+    display: block;
+    font-size: 12.5px;
+    color: #254f09;
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: #426e22;
+  }
+}
+
+.notifPermCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: #f5ebd1;
+  border: 1.5px solid #dec692;
+  margin-bottom: 12px;
+
+  b {
+    display: block;
+    font-size: 12.5px;
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: #6b5236;
+  }
+
+  button {
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #96eb3f, #50a619);
+    color: #163006;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}
+
+.readySummary {
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: #efffd4;
+  border: 1.5px solid #96dc46;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #254f09;
+}
+
+.readyChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+
+  button,
+  .readyAnimalChip {
+    border: 0;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #fff;
+    color: #2c5c0c;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+}
+
+.notifBar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  button {
+    border: 0;
+    background: transparent;
+    color: #4f7e28;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+}
+
+.notifRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid #e6d4b0;
+}
+
+.notifUnread {
+  background: #fff9e0;
+  border-color: #f5ca3d;
+}
+
+.notifEmoji {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.tabActive {
+  background: linear-gradient(180deg, #95e83c, #56ab1b) !important;
+  border-color: #36730e !important;
+  color: #163006 !important;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #634b30;
+
+  button {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1.5px solid #d9be92;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+}
+
+.qtyActive {
+  background: #3a7f14 !important;
+  border-color: #295c0c !important;
+  color: #fff !important;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1.5px solid #e6d4b0;
+}
+
+.rowIcon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.rowInfo {
+  flex: 1;
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 13.5px;
+    color: #2f2114;
+
+    em {
+      font-style: normal;
+      color: #4f9419;
+      margin-left: 4px;
+    }
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: #785d3d;
+  }
+}
+
+.buyBtn,
+.sellItemBtn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.buyBtn {
+  background: linear-gradient(180deg, #ffd94a, #e89b0e);
+  color: #422600;
+  box-shadow: 0 2px 0 #a86b00;
+}
+
+.sellItemBtn {
+  background: linear-gradient(180deg, #95e83c, #53a619);
+  color: #163006;
+  box-shadow: 0 2px 0 #31690b;
+}
+
+.btnCoin {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.primaryCta {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #96eb3f, #50a619);
+  color: #163006;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2e660c;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.emptyBox {
+  text-align: center;
+  padding: 24px 12px;
+  color: #6b5236;
+  font-size: 13px;
+}
+
+.emptySprite {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.neighborCard {
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid #e6d4b0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.neighborHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.visitBtn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
+  background: #3d98e0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.neighborActions {
+  display: flex;
+  gap: 8px;
+
+  button {
+    flex: 1;
+    height: 36px;
+    border: 0;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+  }
+}
+
+.helpBtn {
+  background: linear-gradient(180deg, #5cc92e, #368716);
+}
+
+.stealBtn {
+  background: linear-gradient(180deg, #f59f2a, #c7690a);
+}
+
+.decorSection {
+  margin-bottom: 14px;
+
+  b {
+    display: block;
+    font-size: 12.5px;
+    margin-bottom: 7px;
+    color: #4a331c;
+  }
+}
+
+.choiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+
+  button {
+    height: 38px;
+    border-radius: 12px;
+    border: 1.5px solid #d9be92;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+}
+
+.choiceActive {
+  background: linear-gradient(180deg, #95e83c, #53a619) !important;
+  border-color: #34700c !important;
+  color: #163006 !important;
+}
+
+.toggleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.toggleItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid #e6d4b0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  input {
+    width: 17px;
+    height: 17px;
+    accent-color: #4ca319;
+  }
+}
+
+.rewardCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1.5px solid #e6d4b0;
+  margin-bottom: 10px;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  b {
+    display: block;
+    font-size: 13px;
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: #70583c;
+  }
+
+  button {
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffd94a, #e89b0e);
+    color: #422600;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+}
+
+.missionBar {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #eadec0;
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #8ee83b, #4ca319);
+  }
+}
+
+.tipsBox {
+  margin-top: 12px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: #f5ebd1;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #4d3820;
+
+  p {
+    margin: 0 0 6px;
+    &:last-child { margin-bottom: 0; }
+  }
+}
+
+@media (max-width: 460px) {
+  .toggleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px 14px 16px;
+  }
+}
